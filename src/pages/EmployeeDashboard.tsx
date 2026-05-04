@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../AuthContext';
-import { LogIn, LogOut, FileText, Zap, User, Clock, CheckCircle, Info, MapPin } from 'lucide-react';
+import { FileText, Zap, User, Info, MapPin } from 'lucide-react';
 
 const EmployeeDashboard: React.FC = () => {
   const { user, profile } = useAuth();

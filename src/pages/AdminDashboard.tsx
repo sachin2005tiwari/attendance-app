@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../supabaseClient';
-import { Clock, User, LogOut, RefreshCcw, Search, Zap, FileText, CheckCircle, XCircle, MapPin } from 'lucide-react';
+import { Clock, RefreshCcw, Zap, FileText, CheckCircle, XCircle, MapPin } from 'lucide-react';
 
 const AdminDashboard: React.FC = () => {
   const [logs, setLogs] = useState<any[]>([]);
@@ -10,6 +10,9 @@ const AdminDashboard: React.FC = () => {
   const fetchLogs = async () => {
     setLoading(true);
     try {
+      console.log('====================================');
+      console.log(loading);
+      console.log('====================================');
       const { data, error } = await supabase
         .from('attendance')
         .select(`*, profiles:user_id (full_name)`)
